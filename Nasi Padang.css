@@ -1,0 +1,199 @@
+/* ===================================== */
+/* === PENGATURAN BACKGROUND & WARNA === */
+/* ===================================== */
+
+:root {
+    /* 1. PATH GAMBAR UTAMA (HERO SECTION) */
+    --hero-bg-image: url('WhatsApp Image 2025-12-07 at 16.02.44.jpeg');
+    
+    /* 2. SKEMA WARNA */
+    --primary-color: #79431e; /* Cokelat Tua (Teks Logo, Footer) */
+    --accent-color: #cfa860; /* Warna Emas/Karame (Tombol, Garis) */
+    --light-bg: #f5f5f5;      /* Latar Belakang Bagian */
+    --dark-text: var(--accent-color);        /* Warna Teks Normal */
+}
+
+/* ===================================== */
+/* === GAYA UMUM & RESET === */
+/* ===================================== */
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: var(--dark-text);
+    background-color: var(--light-bg);
+    scroll-behavior: smooth;
+}
+
+/* HEADER & NAVIGASI (Sticky) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: black;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    position: sticky; /* Kunci di atas */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--dark-text);
+    margin-left: 25px;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* IKON MENU MOBILE */
+.menu-icon {
+    font-size: 1.8em;
+    cursor: pointer;
+    display: none; /* Sembunyikan di desktop */
+}
+
+
+/* HERO SECTION */
+.hero-section {
+    position: relative;
+    height: 85vh;
+    /* --- PENGGUNAAN BACKGROUND DARI VARIABEL DI ATAS --- */
+    background-image: var(--hero-bg-image); 
+    /* ------------------------------------------------ */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Overlay gelap */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    border-bottom: 3px solid rgb(255, 255, 255); 
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.cta-button {
+    text-decoration: none;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    padding: 10px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* SECTION UMUM */
+.content-section {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: black;
+}
+
+/* SLIDER PRODUK (HORIZONTAL SCROLL) */
+.product-section {
+    background-color: #000000;
+}
+
+.product-slider {
+    display: flex;
+    overflow-x: auto; /* Memungkinkan untuk digeser */
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.product-slider::-webkit-scrollbar {
+    display: none; /* Sembunyikan scrollbar */
+}
+
+.product-card {
+    flex: 0 0 280px; /* Ukuran tetap per kartu */
+    scroll-snap-align: start;
+    text-align: center;
+    background-color: var(--light-bg);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-decoration: none;
+    color: var(--dark-text);
+    transition: transform 0.3s;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px); 
+}
+
+/* FOOTER */
+footer {
+    padding: 20px;
+    background-color: black;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+/* MEDIA QUERIES (RESPONSIVE MOBILE) */
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 58px;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .nav a {
+        margin: 10px 0;
+        border-bottom: 1px solid var(--light-bg);
+    }
+    .menu-icon {
+        display: block; 
+    }
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+}
+
